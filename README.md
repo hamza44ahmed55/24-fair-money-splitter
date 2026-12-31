@@ -11,6 +11,8 @@ from their exact share — and that is a property to be proved over a thousand
 random bills, not an example to be tried once. The same split sits inside any
 bill-splitting app, shared-flat expense sheet, group trip and restaurant till.
 
+**Live page:** https://hamza44ahmed55.github.io/24-fair-money-splitter/
+
 ## What it does
 
 ```bash
