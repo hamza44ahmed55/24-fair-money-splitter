@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقسيم الفلوس · Fair money splitter</title>
+<style>
+  :root { --ink:#1c1b1a; --muted:#6b6660; --line:#e2ddd6; --paper:#fbf9f6; --card:#fff;
+          --accent:#5a3e7a; --soft:#f1ecf7; --bad:#8f2f2f; --badsoft:#fbeaea; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+    font:16px/1.65 "Segoe UI", system-ui, -apple-system, "Noto Naskh Arabic", "Noto Sans Arabic", sans-serif;
+    -webkit-text-size-adjust:100%; }
+  main { max-width:620px; margin:0 auto; padding:18px 16px 40px; }
+  header { display:flex; gap:12px; align-items:flex-start; justify-content:space-between; }
+  h1 { font-size:1.32rem; line-height:1.3; margin:0 0 6px; }
+  header p { margin:0; color:var(--muted); font-size:.95rem; }
+  #lang { flex:0 0 auto; border:1px solid var(--line); background:var(--card); color:var(--ink);
+    border-radius:999px; padding:6px 12px; font:inherit; font-size:.85rem; cursor:pointer; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-top:14px; }
+  h2 { font-size:1rem; margin:0 0 8px; }
+  label { display:block; font-size:.8rem; color:var(--muted); margin:8px 0 4px; }
+  input[type=text] { width:100%; border:1px solid var(--line); border-radius:10px; background:var(--paper);
+    padding:11px 12px; font:inherit; font-size:1rem; color:var(--ink); }
+  #amount { direction:ltr; text-align:left; font-family:ui-monospace,"Cascadia Mono",monospace; }
+  table { width:100%; border-collapse:collapse; font-size:.88rem; margin-top:12px; }
+  th { text-align:start; color:var(--muted); font-weight:600; font-size:.76rem; padding:4px 6px; border-bottom:1px solid var(--line); }
+  td { padding:7px 6px; border-bottom:1px solid var(--line); }
+  tr.total td { border-bottom:0; border-top:2px solid var(--line); font-weight:600; }
+  .num { direction:ltr; unicode-bidi:isolate; font-variant-numeric:tabular-nums;
+    font-family:ui-monospace,"Cascadia Mono",monospace; }
+  .who { display:block; font-size:.72rem; color:var(--accent); }
+  #problem { margin-top:10px; border-radius:12px; padding:11px; background:var(--badsoft); color:var(--bad); font-size:.9rem; }
+  #problem:empty { display:none; }
+  #notes { margin:0; padding-inline-start:18px; }
+  #notes li { margin:0 0 9px; font-size:.9rem; }
+  #notes b { font-weight:600; }
+  .rule td:nth-child(1) { width:32%; font-weight:600; }
+  footer { text-align:center; color:var(--muted); font-size:.8rem; margin-top:18px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1 id="title">تقسيم الفلوس</h1>
+      <p id="subtitle"></p>
+    </div>
+    <button id="lang" type="button">EN</button>
+  </header>
+
+  <section>
+    <h2 id="try-heading"></h2>
+    <label for="amount" id="amount-label"></label>
+    <input id="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" value="100">
+    <label for="people" id="people-label"></label>
+    <input id="people" type="text" autocomplete="off" spellcheck="false" value="Ali, Sara, Mona">
+    <div id="problem"></div>
+    <table>
+      <thead><tr><th id="th-name"></th><th id="th-weight"></th><th id="th-share"></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="rule-heading"></h2>
+    <table class="rule">
+      <tbody id="rule-rows"></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2 id="notes-heading"></h2>
+    <ul id="notes"></ul>
+  </section>
+
+  <footer id="badge">المشروع 24 من 100</footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
