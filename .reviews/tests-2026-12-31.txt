@@ -1,0 +1,52 @@
+run: 2026-12-31 03:25 UTC  (after the review pass)
+python: Python 3.10.12
+
+== python tests
+.................................................
+----------------------------------------------------------------------
+Ran 49 tests in 0.235s
+
+OK
+
+== browser engine checks
+browser engine: 10 checks passed
+
+== a hundred pounds three ways
+100.00 between 3:
+  Person 1         33.34  (took a leftover piastre)
+  Person 2         33.33
+  Person 3         33.33
+  total           100.00
+
+== one person pays for two
+100.00 between 3:
+  Ali          25.00
+  Sara         50.00
+  Mona         25.00
+  total        100.00
+
+== a refund, with the piastre marked the same way
+-100.00 between 3:
+  Person 1        -33.34  (took a leftover piastre)
+  Person 2        -33.33
+  Person 3        -33.33
+  total          -100.00
+
+== a file, with a report
+87.55 between 4:
+  Example One           17.51
+  Example Two           35.02
+  Example Three         17.51
+  Example Four          17.51
+  total                 87.55
+report written to /tmp/report24.csv
+exit=0
+name,weight,share,piastres,leftover_piastre
+Example One,1,17.51,1751,no
+Example Two,2,35.02,3502,no
+Example Three,1,17.51,1751,no
+Example Four,1,17.51,1751,no
+
+== three decimal places
+could not read the amount: '1.234' has 3 decimal places; money is written to two, and this will not round somebody's piastre away
+exit=1
