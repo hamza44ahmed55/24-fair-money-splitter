@@ -3,7 +3,7 @@
 import unittest
 from fractions import Fraction
 
-from moneysplit.split import SplitProblem, split
+from moneysplit.split import SplitProblem, share_text, split
 
 
 class EqualSplitTests(unittest.TestCase):
@@ -68,6 +68,25 @@ class RefusalTests(unittest.TestCase):
     def test_more_weights_than_people(self):
         with self.assertRaises(SplitProblem):
             split(100, ["Ali"], [1, 1])
+
+    def test_a_true_is_not_an_amount(self):
+        with self.assertRaises(SplitProblem):
+            split(True, ["Ali"])
+
+    def test_a_true_is_not_a_weight(self):
+        with self.assertRaises(SplitProblem):
+            split(100, ["Ali", "Sara"], [True, 1])
+
+    def test_a_number_and_the_same_number_as_text_are_the_same_person(self):
+        with self.assertRaises(SplitProblem):
+            split(100, [1, "1"])
+
+    def test_names_are_read_as_text(self):
+        shares = split(100, [1, 2])
+        self.assertEqual([share.name for share in shares], ["1", "2"])
+
+    def test_an_empty_group_has_nothing_to_print(self):
+        self.assertEqual(share_text([]), "")
 
 
 if __name__ == "__main__":
