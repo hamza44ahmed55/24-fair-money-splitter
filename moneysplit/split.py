@@ -40,11 +40,12 @@ class Share:
 
 def split(total: int, names: list[str], weights: list[int] | None = None) -> list[Share]:
     """Split `total` piastres among `names`, in proportion to `weights`."""
-    if not isinstance(total, int):
+    if isinstance(total, bool) or not isinstance(total, int):
         raise SplitProblem("the total must be whole piastres, not a fraction of one")
     if not names:
         raise SplitProblem("there is nobody to split between")
-    if any(not str(name).strip() for name in names):
+    names = [str(name) for name in names]
+    if any(not name.strip() for name in names):
         raise SplitProblem("every person needs a name")
     if len(set(names)) != len(names):
         raise SplitProblem("two people have the same name, so the answer would be ambiguous")
@@ -54,7 +55,7 @@ def split(total: int, names: list[str], weights: list[int] | None = None) -> lis
     if len(weights) != len(names):
         raise SplitProblem(f"{len(names)} people but {len(weights)} weights")
     for weight in weights:
-        if not isinstance(weight, int) or weight < 0:
+        if isinstance(weight, bool) or not isinstance(weight, int) or weight < 0:
             raise SplitProblem("a weight is how many shares somebody takes, so it is a whole number and not negative")
     if sum(weights) == 0:
         raise SplitProblem("every weight is zero, so there is no fair way to divide this")
@@ -89,6 +90,8 @@ def split(total: int, names: list[str], weights: list[int] | None = None) -> lis
 
 def share_text(shares: list[Share]) -> str:
     """The line a person reads: who pays what, and who took the odd piastre."""
+    if not shares:
+        return ""
     width = max(len(share.name) for share in shares)
     lines = []
     for share in shares:
